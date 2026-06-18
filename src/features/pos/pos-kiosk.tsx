@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   WashingMachine,
 } from "lucide-react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -21,6 +22,7 @@ import {
   getProgram,
   programs,
 } from "@/domain/branch/catalog";
+import { brandAssets, productAssets } from "@/brand/brand-assets";
 import type { PosLanguage, PosStep } from "@/domain/pos/session";
 import {
   Button,
@@ -137,8 +139,10 @@ export function PosKiosk() {
       {session.step !== "ATTRACT" && (
         <header className="pos-header">
           <button type="button" className="pos-brand" onClick={() => resetPosSession()}>
-            <span aria-hidden>R</span>
-            <strong>RICHIMO SMART POS</strong>
+            {brandAssets.logoHorizontal && (
+              <Image src={brandAssets.logoHorizontal} width={400} height={114} alt="RICHIMO" />
+            )}
+            <strong>SMART POS</strong>
           </button>
           <div className="pos-header__branch">
             <strong>{demoBranch.name}</strong>
@@ -190,7 +194,13 @@ export function PosKiosk() {
       )}
 
       {session.step === "ATTRACT" ? (
-        <Attract onStart={beginPosSession} />
+        <Attract
+          onStart={beginPosSession}
+          onLanguage={(language) => {
+            beginPosSession();
+            choosePosLanguage(language);
+          }}
+        />
       ) : (
         <div className="pos-content">
           <aside className="pos-steps" aria-label="ขั้นตอนการใช้บริการ">
@@ -220,25 +230,58 @@ export function PosKiosk() {
   );
 }
 
-function Attract({ onStart }: { onStart: () => void }) {
+function Attract({
+  onStart,
+  onLanguage,
+}: {
+  onStart: () => void;
+  onLanguage: (language: PosLanguage) => void;
+}) {
   return (
     <section className="pos-attract">
-      <div className="pos-attract__brand">
-        <span aria-hidden>R</span>
-        <div>
-          <strong>RICHIMO</strong>
-          <small>(ริชิโมะ)</small>
+      <div className="pos-attract__machine" aria-hidden>
+        <div className="pos-attract__machine-glow" />
+        <Image
+          src={productAssets.washer}
+          width={800}
+          height={1115}
+          alt=""
+          priority
+          loading="eager"
+        />
+        <div className="pos-attract__machine-status">
+          <span><span aria-hidden /> พร้อมใช้งาน</span>
+          <strong>เครื่อง 03</strong>
         </div>
       </div>
-      <div className="pos-attract__copy">
-        <p>CLEAN TECH CONFIDENCE</p>
-        <h1>บริการอัตโนมัติที่ใช้ง่ายและไว้ใจได้</h1>
-        <span>เครื่องซักว่าง 1 เครื่อง · {demoBranch.name}</span>
+      <div className="pos-attract__content">
+        <div className="pos-attract__logo">
+          {brandAssets.logoHorizontal && (
+            <Image src={brandAssets.logoHorizontal} width={400} height={114} alt="RICHIMO" priority />
+          )}
+        </div>
+        <div className="pos-attract__copy">
+          <p>CLEAN INDUSTRIAL HOSPITALITY</p>
+          <h1>ซักสะอาด<br />เริ่มง่าย มั่นใจทุกขั้นตอน</h1>
+          <span>เลือกเครื่อง ชำระเงิน และติดตามสถานะได้จากหน้าจอนี้</span>
+        </div>
+        <div className="pos-attract__facts">
+          <div><strong>1</strong><span>เครื่องว่าง</span></div>
+          <div><strong>25–42</strong><span>นาทีต่อรอบ</span></div>
+          <div><strong>50</strong><span>บาท เริ่มต้น</span></div>
+        </div>
+        <Button size="pos-primary" onClick={onStart}>
+          แตะหน้าจอเพื่อเริ่มใช้บริการ
+        </Button>
+        <div className="pos-attract__footer">
+          <span>{demoBranch.name}</span>
+          <div className="pos-attract__language-controls" aria-label="เลือกภาษา">
+            <button type="button" onClick={() => onLanguage("th")}>ไทย</button>
+            <button type="button" onClick={() => onLanguage("en")}>English</button>
+            <button type="button" onClick={() => onLanguage("zh")}>中文</button>
+          </div>
+        </div>
       </div>
-      <Button size="pos-primary" onClick={onStart}>
-        แตะหน้าจอเพื่อเริ่มใช้บริการ
-      </Button>
-      <div className="pos-attract__languages">ไทย · English · 中文</div>
     </section>
   );
 }

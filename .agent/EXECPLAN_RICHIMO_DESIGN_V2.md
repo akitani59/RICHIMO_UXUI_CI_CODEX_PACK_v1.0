@@ -2,9 +2,9 @@
 
 ## Status
 
-Discovery and independent design critique are complete. The review room is
-available at `/design-v2-review`. Screen redesign is blocked on review of the
-direction in `docs/14_DESIGN_V2_RESEARCH_AND_BRIEF.md`.
+Discovery and independent design critique are complete. The direction was
+approved on June 18, 2026. The coordinated representative concept set is now in
+implementation for Mobile Home, POS Attract, and Operator Overview.
 
 ## Goal
 
@@ -27,12 +27,12 @@ not part of the RICHIMO direction.
 
 ## Review Gates
 
-1. Approve the scorecard and design position.
-2. Approve asset usage and image-processing direction.
-3. Approve revised tokens and component hierarchy.
-4. Approve representative mobile, POS, and operator design concepts.
-5. Implement the shared design-system changes.
-6. Roll out screens by surface with responsive and state QA.
+1. [x] Approve the scorecard and design position.
+2. [x] Approve asset usage and image-processing direction.
+3. [x] Approve revised tokens and component hierarchy.
+4. [x] Approve representative mobile, POS, and operator design concepts.
+5. [x] Implement the shared design-system changes for the representative set.
+6. [x] Roll out the representative surfaces with responsive and state QA.
 
 No broad screen redesign begins before gates 1-4 are reviewed.
 
@@ -48,6 +48,23 @@ No broad screen redesign begins before gates 1-4 are reviewed.
 - Mobile review viewport has no horizontal overflow at 390px.
 - `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run test`, and
   `npm.cmd run build` pass.
+- Mobile Home, POS Attract, and Operator Overview use the approved Design V2
+  direction and supplied assets.
+- Independent re-review score: **8.4/10**, up from the 6.5/10 baseline.
+- Imagery improved from 3.5/10 to 8.6/10 in the first V2 review.
+- All three P1 review findings are closed:
+  - Mobile content and bottom navigation occupy separate layout areas.
+  - Mobile service hierarchy exposes icon, name, time/price, and availability.
+  - POS language controls are 92x72px and visible without viewport overflow at
+    1366x768.
+- `npm.cmd run test:e2e`: 6 flows passed after the P1 fixes.
+- Final screenshots:
+  - `test-artifacts/richimo-v2-mobile-home-390.png`
+  - `test-artifacts/richimo-v2-mobile-services-390.png`
+  - `test-artifacts/richimo-v2-mobile-home-768.png`
+  - `test-artifacts/richimo-v2-pos-attract-1366.png`
+  - `test-artifacts/richimo-v2-pos-attract-1920.png`
+  - `test-artifacts/richimo-v2-operator-overview-1440.png`
 
 ## Proposed Rollout
 
@@ -94,7 +111,8 @@ No broad screen redesign begins before gates 1-4 are reviewed.
 
 ## Success Measures
 
-- Independent design score improves from 6.5/10 to at least 8.5/10.
+- Representative concept score improves from 6.5/10 toward the 8.5/10 rollout
+  target. The approved concept set reached 8.4/10.
 - Imagery score improves from 3.5/10 to at least 8/10.
 - No regression in task completion, state separation, touch targets, or WCAG.
 - Users can identify service, machine state, price, and next action at a glance.

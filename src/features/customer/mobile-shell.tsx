@@ -7,8 +7,10 @@ import {
   QrCode,
   ReceiptText,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { brandAssets } from "@/brand/brand-assets";
 import { ConnectivityBanner } from "@/design-system";
 import { cn } from "@/lib/cn";
 
@@ -43,10 +45,16 @@ export function MobileShell({
       <div className="mobile-app__frame">
         <header className="mobile-header">
           <Link href="/mobile" className="mobile-brand" aria-label="RICHIMO หน้าแรก">
-            <span className="mobile-brand__mark" aria-hidden>
-              R
-            </span>
-            <span>RICHIMO</span>
+            {brandAssets.logoHorizontal && (
+              <Image
+                src={brandAssets.logoHorizontal}
+                width={400}
+                height={114}
+                alt=""
+                aria-hidden
+                priority
+              />
+            )}
           </Link>
           <div className="mobile-header__tools">
             <button type="button" aria-label="เปลี่ยนภาษา">

@@ -2,17 +2,26 @@
 
 import {
   Activity,
+  AlertTriangle,
+  CheckCircle2,
+  ChevronRight,
   ClipboardList,
+  Clock3,
   KeyRound,
   LogOut,
+  Radio,
+  RotateCcw,
+  TrendingUp,
   Wrench,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { demoBranch, demoMachines, getMachine } from "@/domain/branch/catalog";
+import { brandAssets, productAssets } from "@/brand/brand-assets";
 import type { MachineCommand } from "@/domain/machine/contracts";
-import { Button, ConfirmDialog, MachineCard, Panel, StatusBadge } from "@/design-system";
+import { Button, ConfirmDialog, Panel, StatusBadge } from "@/design-system";
 import { clearOperatorSession } from "./operator-repository";
 import { operatorLogin, submitOperatorCommand } from "./operator-service";
 import { useAuditRecords, useOperatorSession } from "./use-operator";
@@ -75,28 +84,95 @@ export function OperatorConsole() {
 
   return (
     <OperatorShell title="ภาพรวมสาขา">
-      <div className="operator-metrics">
-        <Metric label="เครื่องทั้งหมด" value="2" />
-        <Metric label="พร้อมใช้งาน" value="1" />
-        <Metric label="Recovery Queue" value="1" />
-        <Metric label="Role" value={session.role} />
+      <section className="operator-overview-hero">
+        <div>
+          <p className="r-eyebrow">BRANCH HEALTH</p>
+          <h2>ระบบพร้อมให้บริการ</h2>
+          <p>ข้อมูลล่าสุดจากเครื่องในสาขาและรายการที่ต้องตรวจสอบโดยทีมงาน</p>
+        </div>
+        <div className="operator-overview-hero__score">
+          <span className="operator-health-ring"><strong>92</strong><small>%</small></span>
+          <div>
+            <strong>สุขภาพสาขา</strong>
+            <span><TrendingUp aria-hidden /> ปกติในช่วง 24 ชั่วโมง</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="operator-metrics operator-metrics--v2">
+        <Metric icon={CheckCircle2} label="พร้อมใช้งาน" value="1" detail="จาก 2 เครื่อง" tone="success" />
+        <Metric icon={Activity} label="กำลังทำงาน" value="0" detail="ไม่มีรอบที่กำลังทำงาน" />
+        <Metric icon={AlertTriangle} label="ต้องตรวจสอบ" value="1" detail="เครื่อง 04 · Maintenance" tone="warning" />
+        <Metric icon={RotateCcw} label="Recovery queue" value="1" detail="ชำระแล้วแต่ยังไม่เริ่ม" tone="attention" />
       </div>
-      <div className="operator-grid">
-        {demoMachines.map((machine) => (
-          <Link
-            key={machine.machineId}
-            href={`/operator/machines/${machine.machineId}`}
-            className="operator-machine-link"
-          >
-            <MachineCard
-              number={machine.machineId === "washer-03" ? "03" : "04"}
-              type="เครื่องซัก 14 กก."
-              status={machine.state === "AVAILABLE" ? "available" : "maintenance"}
-              detail={machine.state === "AVAILABLE" ? "พร้อมใช้งาน" : "รอตรวจสอบ"}
-              price={machine.state}
-            />
+
+      <div className="operator-overview-grid">
+        <section className="operator-machine-board">
+          <div className="operator-section-title">
+            <div>
+              <p className="r-eyebrow">LIVE MACHINES</p>
+              <h2>สถานะเครื่อง</h2>
+            </div>
+            <span><Radio aria-hidden /> อัปเดตล่าสุดเมื่อสักครู่</span>
+          </div>
+          <div className="operator-machine-list">
+            {demoMachines.map((machine) => {
+              const available = machine.state === "AVAILABLE";
+              return (
+                <Link
+                  key={machine.machineId}
+                  href={`/operator/machines/${machine.machineId}`}
+                  className="operator-machine-row"
+                >
+                  <div className="operator-machine-row__image">
+                    <Image src={productAssets.washer} width={800} height={1115} alt="" />
+                  </div>
+                  <div className="operator-machine-row__identity">
+                    <span>เครื่องซัก 14 กก.</span>
+                    <strong>เครื่อง {machine.machineId === "washer-03" ? "03" : "04"}</strong>
+                    <small>{machine.machineId}</small>
+                  </div>
+                  <StatusBadge
+                    tone={available ? "available" : "maintenance"}
+                    label={available ? "พร้อมใช้งาน" : "ปิดซ่อม"}
+                  />
+                  <div className="operator-machine-row__event">
+                    <Clock3 aria-hidden />
+                    <span>{available ? "พร้อมรับรายการใหม่" : "รอตรวจสอบตาม SOP"}</span>
+                  </div>
+                  <ChevronRight aria-hidden />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <aside className="operator-attention">
+          <div className="operator-section-title">
+            <div>
+              <p className="r-eyebrow">ATTENTION</p>
+              <h2>สิ่งที่ต้องจัดการ</h2>
+            </div>
+          </div>
+          <Link href="/operator/machines/washer-04" className="operator-attention-card is-warning">
+            <span><AlertTriangle aria-hidden /></span>
+            <div>
+              <strong>ตรวจสอบเครื่อง 04</strong>
+              <p>สถานะ Maintenance · เหตุการณ์ล่าสุดต้องการการยืนยัน</p>
+              <small>ความสำคัญสูง</small>
+            </div>
+            <ChevronRight aria-hidden />
           </Link>
-        ))}
+          <Link href="/operator/machines/washer-03" className="operator-attention-card">
+            <span><RotateCcw aria-hidden /></span>
+            <div>
+              <strong>Recovery RCM-4821</strong>
+              <p>ได้รับเงินแล้ว แต่ยังรอผลยืนยันการเริ่มเครื่อง</p>
+              <small>ห้ามเรียกเก็บเงินซ้ำ</small>
+            </div>
+            <ChevronRight aria-hidden />
+          </Link>
+        </aside>
       </div>
       <OperatorAudit records={audits} />
     </OperatorShell>
@@ -205,7 +281,11 @@ function OperatorShell({ title, children }: { title: string; children: ReactNode
   return (
     <main className="operator-app">
       <aside className="operator-sidebar">
-        <div className="operator-logo">R</div>
+        <div className="operator-logo">
+          {brandAssets.logoMark && (
+            <Image src={brandAssets.logoMark} width={1250} height={1250} alt="RICHIMO" />
+          )}
+        </div>
         <Link href="/operator"><Activity aria-hidden /> Overview</Link>
         <Link href="/operator/machines/washer-03"><Wrench aria-hidden /> Machines</Link>
         <Link href="/operator"><ClipboardList aria-hidden /> Audit</Link>
@@ -232,11 +312,25 @@ function OperatorShell({ title, children }: { title: string; children: ReactNode
   );
 }
 
-function Metric({ label, value }: { label: string; value: string }) {
+function Metric({
+  icon: Icon,
+  label,
+  value,
+  detail,
+  tone = "default",
+}: {
+  icon: typeof Activity;
+  label: string;
+  value: string;
+  detail: string;
+  tone?: "default" | "success" | "warning" | "attention";
+}) {
   return (
-    <div className="operator-metric">
+    <div className={`operator-metric operator-metric--${tone}`}>
+      <span className="operator-metric__icon"><Icon aria-hidden /></span>
       <span>{label}</span>
       <strong>{value}</strong>
+      <small>{detail}</small>
     </div>
   );
 }

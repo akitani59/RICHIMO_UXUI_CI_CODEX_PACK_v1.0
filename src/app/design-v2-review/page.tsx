@@ -337,18 +337,18 @@ export default function DesignV2ReviewPage() {
 
       <section className="design-review__approval">
         <div>
-          <p className="r-eyebrow">REVIEW GATE</p>
-          <h2>พร้อมสร้าง concept หลังอนุมัติทิศทาง</h2>
+          <p className="r-eyebrow">APPROVED CONCEPT SET · 8.4/10</p>
+          <h2>Design V2 ผ่านการอนุมัติแล้ว</h2>
           <p>
-            การอนุมัติครั้งนี้ครอบคลุม Clean Industrial Hospitality, การใช้ภาพเครื่องจริง,
-            raster logo สำหรับ prototype และการออกแบบสามหน้าตัวแทนเป็นครอบครัวเดียวกัน
+            Mobile Home, POS Attract และ Operator Overview ใช้ภาษา Clean Industrial
+            Hospitality และผ่าน independent re-review หลังปิด P1 ครบทั้งสามข้อ
           </p>
         </div>
         <div className="design-review__approval-list">
           <span><Check aria-hidden />รักษา payment/machine state separation</span>
           <span><Check aria-hidden />รักษา 48px mobile และ 72px POS targets</span>
-          <span><Check aria-hidden />ไม่เปลี่ยน domain logic ในรอบ concept</span>
-          <span><Check aria-hidden />review ก่อน rollout ทุก route</span>
+          <span><Check aria-hidden />6 e2e flows ผ่านหลัง redesign</span>
+          <span><Check aria-hidden />พร้อม rollout ไป transaction และ recovery routes</span>
         </div>
       </section>
     </main>

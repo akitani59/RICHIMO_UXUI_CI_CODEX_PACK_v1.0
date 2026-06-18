@@ -4,6 +4,14 @@ Review date: June 18, 2026
 
 Interactive review room: `/design-v2-review`
 
+Approval status: **Approved on June 18, 2026** for the Clean Industrial
+Hospitality direction, supplied prototype assets, and coordinated concept work
+across Mobile Home, POS Attract, and Operator Overview.
+
+Representative concept result: **8.4/10 approved**, up from the 6.5/10
+baseline. Imagery improved from 3.5/10 to 8.6/10. The three P1 findings from
+the first concept review were fixed and independently verified.
+
 ## Executive Decision
 
 The current interface scores **6.5/10** in an independent senior design review.

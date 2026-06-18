@@ -4,13 +4,17 @@ import {
   Bell,
   CheckCircle2,
   Clock3,
+  Droplets,
   MapPin,
   QrCode,
   RotateCcw,
   ScanLine,
   ShieldCheck,
+  Sparkles,
   WashingMachine,
+  Wind,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -21,6 +25,7 @@ import {
   getProgram,
   programs,
 } from "@/domain/branch/catalog";
+import { productAssets } from "@/brand/brand-assets";
 import { demoSessionId } from "@/domain/customer/session";
 import {
   Button,
@@ -30,7 +35,6 @@ import {
   PaymentMethodCard,
   PriceBreakdown,
   ProgramCard,
-  ServiceCard,
   StateTimeline,
   StatusBadge,
 } from "@/design-system";
@@ -60,14 +64,6 @@ export function MobileHome() {
       eyebrow="RICHIMO MOBILE"
       title="วันนี้ต้องการใช้บริการอะไรครับ"
     >
-      <section className="mobile-branch">
-        <MapPin aria-hidden />
-        <span>
-          <strong>{demoBranch.name}</strong>
-          <small>{demoBranch.address}</small>
-        </span>
-      </section>
-
       {!loaded ? (
         <MobileLoading />
       ) : (
@@ -86,31 +82,82 @@ export function MobileHome() {
             </Link>
           )}
 
-          <Button asChild size="mobile-lg" className="mobile-primary-action">
-            <Link href="/mobile/scan">
-              <ScanLine aria-hidden />
-              สแกน QR ที่หน้าเครื่อง
-            </Link>
-          </Button>
+          <section className="mobile-home-hero">
+            <div className="mobile-home-hero__copy">
+              <div className="mobile-home-hero__status">
+                <span><span aria-hidden /> พร้อมให้บริการ</span>
+                <strong>ว่าง 1 เครื่อง</strong>
+              </div>
+              <div>
+                <p className="r-eyebrow">SELF-SERVICE LAUNDRY</p>
+                <h2>เริ่มซักง่าย<br />ในไม่กี่ขั้นตอน</h2>
+                <p>สแกน QR ที่หน้าเครื่อง เลือกโปรแกรม และติดตามเวลาได้จากมือถือ</p>
+              </div>
+              <Button asChild size="mobile-lg" className="mobile-primary-action">
+                <Link href="/mobile/scan">
+                  <ScanLine aria-hidden />
+                  สแกน QR ที่หน้าเครื่อง
+                </Link>
+              </Button>
+            </div>
+            <div className="mobile-home-hero__visual" aria-hidden>
+              <span className="mobile-home-hero__number">03</span>
+              <Image
+                src={productAssets.washer}
+                width={800}
+                height={1115}
+                alt=""
+                priority
+                loading="eager"
+              />
+            </div>
+          </section>
+
+          <section className="mobile-branch mobile-branch--compact">
+            <MapPin aria-hidden />
+            <span>
+              <strong>{demoBranch.name}</strong>
+              <small>{demoBranch.address}</small>
+            </span>
+            <span className="mobile-branch__distance">ใกล้คุณ</span>
+          </section>
 
           <div className="mobile-section-heading">
-            <h2>เลือกบริการที่ต้องการ</h2>
-            <span>{enabledServices.length} บริการในสาขานี้</span>
+            <div>
+              <p className="r-eyebrow">SERVICES</p>
+              <h2>เลือกบริการที่ต้องการ</h2>
+            </div>
+            <span>{enabledServices.length} บริการ</span>
           </div>
-          <div className="mobile-card-list">
-            {enabledServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                title={service.name}
-                description={service.description}
-                meta={
-                  service.id === "wash"
-                    ? "มีเครื่องว่าง 1 เครื่อง"
-                    : "พร้อมให้บริการ"
-                }
-                disabled={service.id !== "wash"}
-              />
-            ))}
+          <div className="mobile-service-grid">
+            {enabledServices.map((service) => {
+              const wash = service.id === "wash";
+              return (
+                <article
+                  className={`mobile-service-card ${wash ? "is-featured" : ""}`}
+                  key={service.id}
+                >
+                  <div className="mobile-service-card__visual" aria-hidden>
+                    <Image
+                      src={wash ? productAssets.washer : productAssets.stackedDryer}
+                      width={wash ? 800 : 449}
+                      height={wash ? 1115 : 1080}
+                      alt=""
+                    />
+                  </div>
+                  <div className="mobile-service-card__copy">
+                    <span className="mobile-service-card__icon">
+                      {wash ? <Droplets aria-hidden /> : <Wind aria-hidden />}
+                    </span>
+                    <h3>{service.name}</h3>
+                    <p>{wash ? "35 นาที · เริ่ม 50 บาท" : "พร้อมให้บริการ"}</p>
+                    <span className="mobile-service-card__availability">
+                      {wash ? <><Sparkles aria-hidden /> ว่าง 1 เครื่อง</> : "เลือกหลังซักเสร็จ"}
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </>
       )}

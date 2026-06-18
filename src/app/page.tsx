@@ -17,6 +17,9 @@ export default function Home() {
         <Button asChild size="mobile-lg" variant="secondary">
           <Link href="/mobile">เปิด Customer Mobile</Link>
         </Button>
+        <Button asChild size="mobile-lg" variant="secondary">
+          <Link href="/design-v2-review">เปิด Design V2 Review</Link>
+        </Button>
       </div>
     </main>
   );

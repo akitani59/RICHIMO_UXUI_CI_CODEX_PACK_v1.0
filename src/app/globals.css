@@ -2130,6 +2130,693 @@ a {
   }
 }
 
+.design-review {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 90% 2%,
+      color-mix(in srgb, var(--brand-accent) 20%, transparent),
+      transparent 30rem
+    ),
+    var(--brand-surface);
+  color: var(--brand-text);
+}
+
+.design-review__hero,
+.design-review__section,
+.design-review__approval {
+  width: min(calc(100% - 40px), 1320px);
+  margin-inline: auto;
+}
+
+.design-review__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+  min-height: 720px;
+  padding-block: 72px;
+}
+
+.design-review__hero-copy h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(3.3rem, 7vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.design-review__hero-copy > p:not(.r-eyebrow) {
+  max-width: 720px;
+  margin: var(--space-6) 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  line-height: 1.75;
+}
+
+.design-review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.design-review__brand-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  min-height: 460px;
+  padding: clamp(32px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 24%, transparent);
+  border-radius: var(--radius-pos);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, white 96%, transparent),
+      color-mix(in srgb, var(--brand-surface) 80%, white)
+    );
+  box-shadow: 0 30px 90px rgb(54 69 79 / 14%);
+  text-align: center;
+}
+
+.design-review__brand-card::after {
+  content: "";
+  position: absolute;
+  right: -22%;
+  bottom: -34%;
+  width: 120%;
+  aspect-ratio: 1.8;
+  border: 26px solid color-mix(in srgb, var(--brand-primary) 9%, transparent);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.design-review__brand-card img {
+  z-index: 1;
+  width: min(100%, 400px);
+  height: auto;
+  object-fit: contain;
+}
+
+.design-review__brand-card p {
+  z-index: 1;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.design-review__score {
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  color: var(--brand-primary);
+}
+
+.design-review__score strong {
+  font-size: clamp(6rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.design-review__score span {
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.design-review__section {
+  padding-block: clamp(68px, 9vw, 118px);
+  border-top: 1px solid color-mix(in srgb, var(--brand-text) 14%, transparent);
+}
+
+.design-review__section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.design-review__section-head h2,
+.design-review__approval h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.design-review__target {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 290px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--brand-primary);
+  color: white;
+}
+
+.design-review__target svg {
+  color: var(--brand-accent);
+}
+
+.design-review__target span {
+  color: color-mix(in srgb, white 76%, transparent);
+}
+
+.design-review__target strong {
+  font-size: 1.8rem;
+}
+
+.design-review__score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.design-review__metric {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: rgb(255 255 255 / 82%);
+}
+
+.design-review__metric > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.design-review__metric span {
+  color: var(--text-secondary);
+}
+
+.design-review__metric strong {
+  color: var(--brand-text);
+  font-size: 1.35rem;
+}
+
+.design-review__meter {
+  height: 9px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--brand-text) 10%, transparent);
+}
+
+.design-review__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+}
+
+.design-review__finding {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-status-warning) 40%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-status-warning) 9%, white);
+}
+
+.design-review__finding svg {
+  flex: none;
+  color: var(--color-status-warning);
+}
+
+.design-review__finding p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.design-review__principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.design-review__principles article {
+  min-height: 270px;
+  padding: var(--space-6);
+  border-radius: var(--radius-pos);
+  background: var(--brand-primary);
+  color: white;
+}
+
+.design-review__principles article:nth-child(2) {
+  background: var(--brand-text);
+}
+
+.design-review__principles article:nth-child(3) {
+  border: 1px solid var(--border-default);
+  background: white;
+  color: var(--brand-text);
+}
+
+.design-review__principles svg {
+  width: 42px;
+  height: 42px;
+  color: var(--brand-accent);
+}
+
+.design-review__principles h3 {
+  margin: 70px 0 var(--space-2);
+  font-size: 2rem;
+}
+
+.design-review__principles p {
+  margin: 0;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  line-height: 1.7;
+}
+
+.design-review__behance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.design-review__behance > div {
+  padding: var(--space-6);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pos);
+  background: white;
+}
+
+.design-review__behance h3 {
+  margin: var(--space-4) 0;
+  font-size: 1.5rem;
+}
+
+.design-review__behance ul {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.design-review__behance li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.design-review__behance li svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  color: var(--brand-primary);
+}
+
+.design-review__behance > div:last-child li svg {
+  color: var(--color-status-danger);
+}
+
+.design-review__chip {
+  display: inline-flex;
+  padding: 5px var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.design-review__chip--yes {
+  background: color-mix(in srgb, var(--color-status-success) 13%, white);
+  color: #087552;
+}
+
+.design-review__chip--no {
+  background: color-mix(in srgb, var(--color-status-danger) 11%, white);
+  color: #a6231a;
+}
+
+.design-review__aside-copy {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.design-review__asset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.design-review__asset {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pos);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+.design-review__asset--wide {
+  grid-column: span 2;
+}
+
+.design-review__asset-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 360px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--brand-primary) 11%, white),
+      var(--brand-surface)
+    );
+}
+
+.design-review__asset-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.design-review__asset-image--logo {
+  height: 240px;
+  padding: var(--space-8);
+  background: white;
+}
+
+.design-review__asset-image--logo img {
+  width: min(100%, 520px);
+  height: auto;
+}
+
+.design-review__asset-image--mark {
+  padding: var(--space-8);
+}
+
+.design-review__asset-image--mark img {
+  width: 76%;
+  height: 76%;
+  border-radius: 24%;
+}
+
+.design-review__asset > div:last-child {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+}
+
+.design-review__asset span {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.design-review__repo-table {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pos);
+  background: white;
+}
+
+.design-review__repo-table a {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.6fr) minmax(300px, 1.5fr) 120px auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 82px;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-default);
+  color: inherit;
+  text-decoration: none;
+}
+
+.design-review__repo-table a:last-child {
+  border-bottom: 0;
+}
+
+.design-review__repo-table a:hover {
+  background: var(--brand-surface);
+}
+
+.design-review__repo-table a > span:nth-child(2) {
+  color: var(--text-secondary);
+}
+
+.design-review__repo-table svg {
+  color: var(--brand-primary);
+}
+
+.design-review__repo-decision {
+  width: fit-content;
+  padding: 5px var(--space-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--brand-primary) 10%, white);
+  color: var(--brand-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.design-review__surface-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.design-review__surface-grid article {
+  display: grid;
+  align-content: start;
+  min-height: 400px;
+  padding: var(--space-6);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pos);
+  background: white;
+}
+
+.design-review__surface-grid article:nth-child(2) {
+  background: var(--brand-primary);
+  color: white;
+}
+
+.design-review__surface-grid article:nth-child(2) p,
+.design-review__surface-grid article:nth-child(2) .design-review__surface-direction {
+  color: color-mix(in srgb, white 75%, transparent);
+}
+
+.design-review__surface-grid article:nth-child(2) a {
+  color: var(--brand-accent);
+}
+
+.design-review__surface-number {
+  color: var(--brand-accent);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.design-review__surface-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.design-review__surface-title h3 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.design-review__surface-title strong {
+  color: var(--brand-primary);
+  font-size: 1.5rem;
+}
+
+.design-review__surface-grid article:nth-child(2) .design-review__surface-title strong {
+  color: white;
+}
+
+.design-review__surface-grid article > p {
+  margin: var(--space-4) 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.design-review__surface-direction {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  color: var(--brand-text);
+  line-height: 1.55;
+}
+
+.design-review__surface-direction svg {
+  flex: none;
+  width: 20px;
+  color: var(--brand-accent);
+}
+
+.design-review__surface-grid a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  min-height: 48px;
+  margin-top: auto;
+  color: var(--brand-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.design-review__surface-grid a svg {
+  width: 18px;
+}
+
+.design-review__approval {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.7fr);
+  gap: var(--space-8);
+  margin-bottom: 80px;
+  padding: clamp(36px, 6vw, 72px);
+  border-radius: var(--radius-pos);
+  background: var(--brand-text);
+  color: white;
+}
+
+.design-review__approval h2 {
+  color: white;
+}
+
+.design-review__approval > div:first-child > p:last-child {
+  max-width: 70ch;
+  color: color-mix(in srgb, white 72%, transparent);
+  line-height: 1.7;
+}
+
+.design-review__approval-list {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+}
+
+.design-review__approval-list span {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: color-mix(in srgb, white 82%, transparent);
+}
+
+.design-review__approval-list svg {
+  flex: none;
+  color: var(--brand-accent);
+}
+
+@media (max-width: 900px) {
+  .design-review__hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .design-review__hero-copy h1 {
+    font-size: clamp(3rem, 12vw, 5.5rem);
+  }
+
+  .design-review__brand-card {
+    min-height: 380px;
+  }
+
+  .design-review__principles,
+  .design-review__surface-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .design-review__asset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .design-review__repo-table a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .design-review__repo-table a > span:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .design-review__repo-decision {
+    grid-column: 1;
+  }
+
+  .design-review__repo-table a > svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .design-review__approval {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .design-review__hero,
+  .design-review__section,
+  .design-review__approval {
+    width: min(calc(100% - 24px), 1320px);
+  }
+
+  .design-review__hero {
+    padding-block: 44px 60px;
+  }
+
+  .design-review__actions,
+  .design-review__actions .r-button {
+    width: 100%;
+  }
+
+  .design-review__section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .design-review__target {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .design-review__score-grid,
+  .design-review__behance,
+  .design-review__asset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .design-review__asset--wide {
+    grid-column: auto;
+  }
+
+  .design-review__asset-image {
+    height: 300px;
+  }
+
+  .design-review__brand-card {
+    min-height: 330px;
+    padding: var(--space-6);
+  }
+
+  .design-review__approval {
+    margin-bottom: var(--space-4);
+    padding: var(--space-6);
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

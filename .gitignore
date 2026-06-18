@@ -1,0 +1,10 @@
+node_modules/
+.next/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+RICHIMO_UXUI_CI_CODEX_PACK_v1.0/

@@ -1,0 +1,5 @@
+# Optional project-level Codex settings.
+# Review with your team before enabling or changing approval/sandbox policies.
+
+[features]
+# Keep this file minimal. Repository behavior belongs in AGENTS.md.
